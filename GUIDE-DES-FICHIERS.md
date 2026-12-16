@@ -29,12 +29,12 @@ Pokedex/
 ├── index.html              page d'accueil
 ├── detail.html             page de détail
 ├── style.css               apparence des deux pages
-├── pokemon.js              accueil : liste et recherche
-├── search.js               accueil : croix et menu de tri
+├── pokemon.js              accueil : liste, recherche et filtre par type
+├── search.js               accueil : croix, menu de tri et ouverture de la roue des types
 ├── pokemon-detail.js       détail : contenu de la page
 ├── GUIDE-DES-FICHIERS.md   ce document
 ├── README.md               présentation du projet
-├── assets/                 les 10 icônes .svg (uniquement)
+├── assets/                 les 11 icônes .svg (uniquement)
 └── .vscode/launch.json     réglage de VS Code
 ```
 
@@ -52,15 +52,15 @@ Pokedex/
 
 | Fichier | Rôle | Script associé |
 |---|---|---|
-| `index.html` | **Page d'accueil** : logo, barre de recherche, bouton de tri (Numéro / Nom), zone vide où les cartes sont ajoutées, message « Pokémon non trouvé ». | `pokemon.js`, `search.js` |
+| `index.html` | **Page d'accueil** : logo, barre de recherche, bouton de type (roue des 18 types), bouton de tri (Numéro / Nom), zone vide où les cartes sont ajoutées, message « Pokémon non trouvé ». | `pokemon.js`, `search.js` |
 | `detail.html` | **Page de détail** : bouton retour, nom et numéro, image avec flèches précédent / suivant, types, poids, taille, capacités, description, statistiques. | `pokemon-detail.js` |
 
 ### Les scripts (racine du projet)
 
 | Fichier | Rôle |
 |---|---|
-| `pokemon.js` | **Accueil : liste et recherche.** Demande la liste des 151 Pokémon, crée une carte par Pokémon, filtre selon ce qu'on tape (par début du numéro ou du nom, selon le choix du tri), affiche « Pokémon non trouvé » si besoin, ouvre la page de détail au clic. |
-| `search.js` | **Accueil : petits effets de l'interface.** Affiche la croix « × » quand le champ n'est pas vide, ouvre et ferme le menu « Trier par ». Il ne filtre rien lui-même. |
+| `pokemon.js` | **Accueil : liste et recherche.** Demande la liste des 151 Pokémon, crée une carte par Pokémon, filtre selon ce qu'on tape (par début du numéro ou du nom, selon le choix du tri), affiche « Pokémon non trouvé » si besoin, ouvre la page de détail au clic. **Filtre par type :** contient la liste `TYPES` (les 18 types avec nom français et couleur), crée les boutons de la roue et, au clic sur un type, demande à l'API la liste des Pokémon de ce type (`/type/<nom>`, une seule fois par type) puis réaffiche la liste. |
+| `search.js` | **Accueil : petits effets de l'interface.** Affiche la croix « × » quand le champ n'est pas vide, ouvre et ferme le menu « Trier par », ouvre et ferme la roue des types (bouton, clic sur le fond sombre, touche Échap). Il ne filtre rien lui-même. |
 | `pokemon-detail.js` | **Détail : tout le contenu.** Lit le numéro dans l'adresse, appelle l'API, remplit la page, colore la page selon le **type principal** du Pokémon (tableau `typeColors`), gère les flèches précédent / suivant. |
 
 ### L'apparence (racine du projet)
@@ -77,6 +77,7 @@ Pokedex/
 | `search.svg` | Loupe dans le champ de recherche. |
 | `cross.svg` | Croix qui vide la recherche. |
 | `sorting.svg` | Bouton du menu de tri. |
+| `types.svg` | Bouton de la roue des types (six pastilles en cercle). |
 | `back-to-home.svg` | Flèche de retour sur la page de détail. |
 | `chevron_left.svg`, `chevron_right.svg` | Flèches Pokémon précédent / suivant. |
 | `weight.svg`, `height.svg` | Icônes devant le poids et la taille. |
@@ -94,6 +95,8 @@ Les **images des Pokémon** ne sont pas dans le dossier : elles sont chargées d
 | Changer la taille ou l'apparence des cartes | `style.css`, `.list-item` |
 | Changer le texte du logo ou de la recherche | `index.html`, `<h1>Pokedex</h1>` et `placeholder="Chercher"` |
 | Changer le titre de l'onglet | `<title>` de chaque page HTML |
+| Changer la couleur ou le nom français d'un type dans la roue | `pokemon.js`, liste `TYPES` (et `typeColors` dans `pokemon-detail.js` pour la page de détail) |
+| Changer la taille de la roue ou des boutons de type | `style.css`, `.type-wheel` (`--r` = rayon, `--btn` = taille d'un bouton) |
 | Ajouter un choix de tri | `index.html` (bouton radio dans `.filter-wrap`) puis `handleSearch()` dans `pokemon.js` |
 | Changer les noms abrégés des statistiques | `pokemon-detail.js`, `statNameMapping` |
 | Changer l'aspect des colonnes Poids / Taille / Capacités | `style.css`, `.pokemon-detail-wrapper` (disposition) et `.pokemon-detail-move` (capacités) |
@@ -152,5 +155,6 @@ Le dépôt GitHub (AoZis/Pokedex) et ce dossier ont le même contenu.
 | avant le 16 déc. 2026 | `7040262` | Version d'origine, sans commentaires, tous les fichiers dans `assets/` |
 | 16 déc. 2026 | `196d043` | Corrections (icônes, croix, menu de tri, flèche gauche, police, titre, fautes de classes), commentaires dans le code, ajout de ce guide, fichiers remontés à la racine |
 | 16 déc. 2026 | `636e264` | Règles CSS des capacités appliquées (`.pokemon-detail-move`) et colonnes Poids / Taille / Capacités réactivées |
+| 16 déc. 2026 | (voir GitHub) | **Filtre par type** : bouton + roue des 18 types à côté du tri, seuls les Pokémon du type choisi s'affichent (y compris ceux qui ont ce type en 2e type) ; nouvelle icône `assets/types.svg` |
 
 Si une modification ne convient pas, on peut revenir à la version précédente : demande-le et indique le commit voulu.

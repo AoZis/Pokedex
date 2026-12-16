@@ -178,7 +178,8 @@ body {
   position: relative;
 }
 
-.sort-wrap {
+.sort-wrap,
+.type-wrap {
   background-color: var(--grayscale-white);
   border-radius: 100%;
   min-width: 2rem;
@@ -200,6 +201,106 @@ body {
 
 .search-close-icon-visible {
   display: block;
+}
+
+/* FILTRE PAR TYPE : bouton rond (comme le bouton de tri) + roue des 18 types.
+   Les boutons de la roue sont créés par pokemon.js ; chacun reçoit son numéro --i (0 à 17)
+   et sa couleur. La roue est ouverte / fermée par search.js (classe .type-wheel-open). */
+.type-wrapper {
+  position: relative;
+}
+
+/* Le bouton est un vrai <button> : on enlève son cadre et on garde l'aspect du bouton de tri. */
+.type-wrap {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Filtre actif : le bouton prend la couleur du type choisi (couleur posée par pokemon.js) et l'icône devient blanche. */
+.type-wrap-active .type-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Fond sombre plein écran qui contient la roue (caché par défaut). Un clic dessus ferme la roue. */
+.type-wheel-wrapper {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  z-index: 6000;
+}
+
+.type-wheel-open {
+  display: flex;
+}
+
+/* La roue : disque blanc. --r = rayon du cercle des boutons (s'adapte aux petits écrans), --btn = taille d'un bouton. */
+.type-wheel {
+  --r: clamp(100px, 38vw, 140px);
+  --btn: 46px;
+  position: relative;
+  width: calc(var(--r) * 2 + var(--btn) + 16px);
+  height: calc(var(--r) * 2 + var(--btn) + 16px);
+  border-radius: 50%;
+  background-color: var(--grayscale-white);
+  box-shadow: var(--drop-shadow-hover);
+}
+
+/* Un bouton de type : rond, coloré. Il est placé sur le cercle en 3 temps :
+   tourner de (numéro × 20°), avancer de --r vers le haut, puis se remettre droit pour que le texte reste lisible.
+   (18 types × 20° = 360°.) */
+.type-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--btn);
+  height: var(--btn);
+  padding: 0;
+  border: 2px solid var(--grayscale-white);
+  border-radius: 50%;
+  color: var(--grayscale-white);
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--drop-shadow);
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(calc(var(--i) * 20deg)) translateY(calc(var(--r) * -1)) rotate(calc(var(--i) * -20deg));
+}
+
+.type-btn:hover,
+.type-btn:focus-visible {
+  filter: brightness(1.12);
+  box-shadow: var(--drop-shadow-hover);
+}
+
+/* Type actuellement choisi : contour rouge autour du bouton. */
+.type-btn-active {
+  outline: 3px solid var(--identity-primary);
+  outline-offset: 2px;
+}
+
+/* Bouton du centre « Tous les types » : enlève le filtre. */
+.type-all {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--r) * 1.1);
+  height: calc(var(--r) * 1.1);
+  border: none;
+  border-radius: 50%;
+  background-color: var(--identity-primary);
+  color: var(--grayscale-white);
+  font-family: "Poppins", sans-serif;
+  font-size: var(--body1-font-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  box-shadow: var(--drop-shadow-inner);
+  cursor: pointer;
 }
 
 /* MENU DE TRI (« Trier par ») : caché par défaut ; la classe .filter-wrapper-open (ajoutée par search.js) l'affiche. */

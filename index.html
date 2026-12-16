@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- index.html : PAGE D'ACCUEIL du Pokédex (liste des 151 Pokémon avec recherche et tri)
-     Associés : style.css (apparence) · pokemon.js (liste + recherche) · search.js (croix et menu de tri)
+     Associés : style.css (apparence) · pokemon.js (liste + recherche) · search.js (croix, menu de tri, ouverture de la roue des types)
      Page suivante : detail.html?id=<numéro> (ouverte au clic sur une carte)
      Les cartes ne sont pas écrites ici : pokemon.js les crée dans <div class="list-wrapper">. -->
 <html lang="en">
@@ -30,13 +30,27 @@
                     <img src="./assets/pokeball.svg" alt="pokeball">
                     <h1>Pokedex</h1>
                 </div>
-                <!-- Zone de recherche : champ de saisie (avec loupe et croix) + bouton de tri. -->
+                <!-- Zone de recherche : champ de saisie (avec loupe et croix) + bouton de type + bouton de tri. -->
                 <div class="search-wrapper">
                     <!-- Champ de saisie. La croix reste cachée tant qu'on n'a rien tapé (voir search.js). -->
                     <div class="search-wrap">
                         <img src="./assets/search.svg" alt="search icon" class="search-icon">
                         <input type="text" class="search-input body3-fonts" placeholder="Chercher" id="search-input">
                         <img src="./assets/cross.svg" alt="cross icon" class="search-close-icon" id="search-close-icon">
+                    </div>
+                    <!-- FILTRE PAR TYPE : le bouton rond ouvre la roue des 18 types (boutons créés par pokemon.js dans #type-wheel).
+                         Un clic sur un type n'affiche que les Pokémon qui ont ce type (en 1er ou en 2e type). Apparence : style.css, section « FILTRE PAR TYPE ». -->
+                    <div class="type-wrapper">
+                        <button type="button" class="type-wrap" id="type-icon" aria-label="Filtrer par type">
+                            <img src="./assets/types.svg" alt="types" class="type-icon">
+                        </button>
+                        <!-- Fond sombre plein écran + roue centrée. Cachés tant que search.js n'ajoute pas la classe .type-wheel-open. -->
+                        <div class="type-wheel-wrapper" id="type-wheel-wrapper">
+                            <div class="type-wheel" id="type-wheel">
+                                <!-- Bouton central : retire le filtre (tous les types). -->
+                                <button type="button" class="type-all" id="type-all">Tous<br>les types</button>
+                            </div>
+                        </div>
                     </div>
                     <!-- TRI : le bouton ouvre un petit menu avec deux choix (Numéro / Nom). Le choix coché détermine le type de recherche dans pokemon.js. -->
                     <div class="sort-wrapper">
