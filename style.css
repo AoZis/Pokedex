@@ -1,3 +1,16 @@
+/* =====================================================================
+   style.css : apparence de TOUTES les pages (index.html et detail.html)
+   =====================================================================
+   Plan du fichier (Ctrl+F sur le mot entre « ») :
+     « VARIABLES »     couleurs, tailles de texte, ombres : à changer en un seul endroit
+     « TEXTES »        titres h1..h4 et classes .body1-fonts, .body2-fonts...
+     « PAGE D'ACCUEIL » fond rouge, en-tête, recherche, menu de tri, liste et cartes
+     « detail page »   page de détail : en-tête, image, carte blanche, statistiques
+     « DIVERS »        message « non trouvé », flèches, ajustements de la page de détail
+   =====================================================================
+   
+   VARIABLES : « var(--nom) » dans le reste du fichier lit la valeur définie ici.
+   Pour changer le rouge du site, modifier seulement --identity-primary. */
 :root {
   --identity-primary: #dc0a2d;
 
@@ -28,6 +41,7 @@
   --drop-shadow-inner: 0px 1px 3px 1px rgba(0, 0, 0, 0.25) inset;
 }
 
+/* TEXTES : tailles et hauteurs de ligne. Les classes .body1-fonts, .body2-fonts, .body3-fonts et .caption-fonts se mettent sur les balises <p> du HTML. */
 h2,
 h3,
 h4,
@@ -71,14 +85,18 @@ h4 {
   line-height: var(--caption-line-height);
 }
 
+/* Supprime le contour du champ de saisie quand il est actif (le style se fait ailleurs). */
 input:focus-visible {
   outline: 0;
 }
 
+/* Classe « hidden » : cache une flèche (prévu pour masquer la flèche gauche/droite aux extrémités). */
 .featured-img a.arrow.hidden {
   display: none;
 }
 
+/* PAGE D'ACCUEIL ET BASE : le <body> prend tout l'écran.
+   Police : « Poppins », chargée par le <link> Google Fonts dans l'en-tête des deux pages HTML. */
 body {
   margin: 0;
   height: 100vh;
@@ -87,6 +105,7 @@ body {
   font-family: "Poppins", sans-serif;
 }
 
+/* Zone principale : fond rouge, éléments empilés et centrés. */
 .main {
   margin: 0;
   padding: 0;
@@ -99,6 +118,7 @@ body {
   gap: 1rem;
 }
 
+/* En-tête de la page d'accueil (90 % de la largeur). */
 .header.home {
   width: 90%;
 }
@@ -108,6 +128,7 @@ body {
   margin: 0;
 }
 
+/* Logo : Poké Ball + titre « Pokedex » en blanc. */
 .logo-wrapper {
   display: flex;
   align-items: center;
@@ -121,6 +142,7 @@ body {
   margin-right: 16px;
 }
 
+/* RECHERCHE : ligne qui contient le champ arrondi blanc et le bouton de tri. */
 .search-wrapper,
 .search-wrap {
   display: flex;
@@ -151,6 +173,7 @@ body {
   border: none;
 }
 
+/* Bouton rond de tri (blanc, avec ombre intérieure). */
 .sort-wrapper {
   position: relative;
 }
@@ -167,6 +190,7 @@ body {
   position: relative;
 }
 
+/* Croix du champ : cachée par défaut, affichée quand la classe .search-close-icon-visible est ajoutée (voir search.js). */
 .search-close-icon {
   position: absolute;
   right: 1rem;
@@ -178,6 +202,7 @@ body {
   display: block;
 }
 
+/* MENU DE TRI (« Trier par ») : caché par défaut ; la classe .filter-wrapper-open (ajoutée par search.js) l'affiche. */
 .filter-wrapper {
   position: absolute;
   background: var(--identity-primary);
@@ -197,6 +222,7 @@ body {
   display: block;
 }
 
+/* Voile sombre derrière le menu de tri ouvert (classe posée sur <body> par search.js). */
 .filter-wrapper-overlay .main::before {
   background-color: rgba(0, 0, 0, 0.4);
   width: 100%;
@@ -237,6 +263,7 @@ body {
   accent-color: var(--identity-primary);
 }
 
+/* LISTE : grande zone blanche arrondie qui défile. */
 .pokemon-list {
   background-color: var(--grayscale-white);
   box-shadow: var(--drop-shadow-inner);
@@ -247,6 +274,7 @@ body {
   overflow-y: auto;
 }
 
+/* Les cartes se placent côte à côte et passent à la ligne. */
 .list-wrapper {
   margin: 1rem 0;
   display: flex;
@@ -256,6 +284,7 @@ body {
   gap: 0.75rem;
 }
 
+/* CARTE d'un Pokémon (8,85 rem de côté) : numéro en haut à droite, image au centre, nom en bas. */
 .list-item {
   border-radius: 8px;
   box-shadow: var(--drop-shadow);
@@ -293,8 +322,12 @@ body {
   height: 100%;
 }
 
+/* =====================================================
+   PAGE DE DÉTAIL (detail.html) : tout ce qui suit
+   ===================================================== */
 /* detail page */
 
+/* En-tête de la page de détail : retour, nom et numéro en blanc sur la couleur du type. */
 .detail-main .header {
   padding: 20px 20px 24px 20px;
   position: relative;
@@ -329,6 +362,7 @@ body {
   font-weight: var(--font-weight-bold);
 }
 
+/* Image du Pokémon (200 px), posée par-dessus le haut de la carte blanche. */
 .detail-img-wrapper {
   width: 200px;
   height: 200px;
@@ -342,6 +376,7 @@ body {
   height: 100%;
 }
 
+/* CARTE BLANCHE du bas : marge négative en haut pour passer sous l'image. */
 .detail-card-detail-wrapper {
   border-radius: 8px;
   background-color: var(--grayscale-white);
@@ -354,6 +389,7 @@ body {
   z-index: 2;
 }
 
+/* Badges de types : pastilles arrondies (la couleur est donnée par pokemon-detail.js). */
 .power-wrapper {
   display: flex;
   justify-content: center;
@@ -390,6 +426,7 @@ body {
   align-items: flex-end;
 }*/
 
+/* Trois colonnes Poids / Taille / Capacités, séparées par un trait vertical (:before). */
 .pokemon-detail-wrapper .pokemon-detail-wrap {
   flex: 1;
   text-align: center;
@@ -444,6 +481,7 @@ body {
   text-align: center;
 }
 
+/* STATISTIQUES : une ligne = nom, valeur, barre de progression. */
 .stats-wrap {
   display: flex;
   align-items: center;
@@ -477,6 +515,7 @@ body {
   border-radius: 4px;
 }
 
+/* Filigrane décoratif (Pokédex) en haut à droite, très transparent. */
 .detail-bg {
   position: absolute;
   z-index: 1;
@@ -489,6 +528,7 @@ body {
   fill: var(--grayscale-white);
 }
 
+/* DIVERS : message « Pokémon non trouvé », centré à l'écran (affiché par pokemon.js). */
 div#not-found-message {
   display: none;
   position: absolute;
@@ -499,6 +539,7 @@ div#not-found-message {
   font-weight: 600;
 }
 
+/* Flèches gauche/droite de la page de détail : icônes passées en blanc, placées sur les côtés de l'image. */
 .arrow img {
   -webkit-filter: brightness(0) grayscale(1) invert(1);
   filter: brightness(0) grayscale(1) invert(1);
@@ -525,6 +566,7 @@ div#not-found-message {
   right: -2rem;
 }
 
+/* Sur la page de détail, le fond n'est plus rouge : la couleur du type est appliquée par pokemon-detail.js. */
 .detail-main.main {
   height: max-content;
   border-color: transparent;

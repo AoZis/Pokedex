@@ -1,0 +1,114 @@
+# Guide des fichiers du Pokédex
+
+Ce document explique **à quoi sert chaque fichier**, comment ils travaillent ensemble, et **où modifier quoi**. Les fichiers de code contiennent aussi des commentaires (cherche les lignes qui commencent par `//`, `/*` ou `<!--`).
+
+## 1. En une phrase
+
+Un site web (HTML + CSS + JavaScript, sans serveur à toi) qui affiche les **151 premiers Pokémon** : une page d'accueil avec la liste, la recherche et le tri, et une page de détail pour chaque Pokémon. Toutes les données viennent de l'API publique **PokéAPI** (https://pokeapi.co) : le navigateur les demande directement sur Internet, il n'y a rien à installer ni de base de données.
+
+## 2. Comment ça marche
+
+```
+index.html  ──charge──►  style.css, pokemon.js, search.js
+    │                         │
+    │                         └─ pokemon.js demande la liste à PokéAPI et crée une carte par Pokémon
+    │
+    └─ clic sur une carte ─►  detail.html?id=25  ──charge──►  style.css, pokemon-detail.js
+                                                                  │
+                                                                  └─ demande le Pokémon n° 25 à PokéAPI
+                                                                     et remplit la page (nom, image, types, statistiques...)
+```
+
+- Le **numéro du Pokémon voyage dans l'adresse** : `detail.html?id=25`. La page de détail le lit pour savoir quoi afficher.
+- Les pages HTML sont presque vides : **ce sont les scripts qui fabriquent le contenu**.
+
+## 3. Les fichiers un par un
+
+### À la racine du projet
+
+| Fichier | Rôle |
+|---|---|
+| `README.md` | Présentation du projet : étudiant BTS SIO SLAM 1ʳᵉ année, projet fait par passion pour Pokémon et aidé d'une vidéo « How to become a developer ». |
+| `GUIDE-DES-FICHIERS.md` | Ce document. |
+| `.vscode/launch.json` | Réglage de VS Code : le bouton « Run » ouvre le navigateur intégré sur `http://localhost:8080`. Ne change rien au site lui-même. |
+
+### Les pages (racine du projet)
+
+| Fichier | Rôle | Script associé |
+|---|---|---|
+| `index.html` | **Page d'accueil** : logo, barre de recherche, bouton de tri (Numéro / Nom), zone vide où les cartes sont ajoutées, message « Pokémon non trouvé ». | `pokemon.js`, `search.js` |
+| `detail.html` | **Page de détail** : bouton retour, nom et numéro, image avec flèches précédent / suivant, types, poids, taille, capacités, description, statistiques. | `pokemon-detail.js` |
+
+### Les scripts (racine du projet)
+
+| Fichier | Rôle |
+|---|---|
+| `pokemon.js` | **Accueil : liste et recherche.** Demande la liste des 151 Pokémon, crée une carte par Pokémon, filtre selon ce qu'on tape (par début du numéro ou du nom, selon le choix du tri), affiche « Pokémon non trouvé » si besoin, ouvre la page de détail au clic. |
+| `search.js` | **Accueil : petits effets de l'interface.** Affiche la croix « × » quand le champ n'est pas vide, ouvre et ferme le menu « Trier par ». Il ne filtre rien lui-même. |
+| `pokemon-detail.js` | **Détail : tout le contenu.** Lit le numéro dans l'adresse, appelle l'API, remplit la page, colore la page selon le **type principal** du Pokémon (tableau `typeColors`), gère les flèches précédent / suivant. |
+
+### L'apparence (racine du projet)
+
+| Fichier | Rôle |
+|---|---|
+| `style.css` | **Toute l'apparence des deux pages.** En haut : les variables (le rouge `--identity-primary`, les gris, les tailles de texte, les ombres). Puis l'accueil (fond rouge, recherche, menu de tri, cartes), puis la page de détail (carte blanche, statistiques), puis quelques ajustements. |
+
+### Les icônes (dossier `assets/`, fichiers `.svg`)
+
+| Fichier | Où il sert |
+|---|---|
+| `pokeball.svg` | Logo de l'accueil. |
+| `search.svg` | Loupe dans le champ de recherche. |
+| `cross.svg` | Croix qui vide la recherche. |
+| `sorting.svg` | Bouton du menu de tri. |
+| `back-to-home.svg` | Flèche de retour sur la page de détail. |
+| `chevron_left.svg`, `chevron_right.svg` | Flèches Pokémon précédent / suivant. |
+| `weight.svg`, `height.svg` | Icônes devant le poids et la taille. |
+| `pokedex.svg` | Dessin décoratif en filigrane en haut à droite de la page de détail. |
+
+Les **images des Pokémon** ne sont pas dans le dossier : elles sont chargées depuis GitHub (`raw.githubusercontent.com/pokeapi/sprites/...`), une image par numéro.
+
+## 4. « Je veux changer... » : où aller
+
+| Je veux... | Fichier et repère |
+|---|---|
+| Afficher plus ou moins de Pokémon | `MAX_POKEMON = 151` dans `pokemon.js` **et** dans `pokemon-detail.js` (il faut aussi la valeur `151` du test de la flèche droite) |
+| Changer le rouge du site | `style.css`, `--identity-primary` |
+| Changer la couleur d'un type (feu, eau...) | `pokemon-detail.js`, tableau `typeColors` |
+| Changer la taille ou l'apparence des cartes | `style.css`, `.list-item` |
+| Changer le texte du logo ou de la recherche | `index.html`, `<h1>Pokedex</h1>` et `placeholder="Chercher"` |
+| Changer le titre de l'onglet | `<title>` de chaque page HTML |
+| Ajouter un choix de tri | `index.html` (bouton radio dans `.filter-wrap`) puis `handleSearch()` dans `pokemon.js` |
+| Changer les noms abrégés des statistiques | `pokemon-detail.js`, `statNameMapping` |
+| Afficher la description en français | `pokemon-detail.js`, `getEnglishFlavorText` (remplacer `"en"` par `"fr"`) |
+
+## 5. Lancer le site
+
+1. Dans un terminal, depuis le dossier `Pokedex/` (celui qui contient `index.html`) : `python3 -m http.server 8080`
+2. Ouvrir http://localhost:8080 (le même port que dans `.vscode/launch.json`).
+
+Il faut une connexion Internet : la liste, les descriptions et les images viennent de PokéAPI.
+
+## 6. Organisation et corrections (16 décembre 2026)
+
+**Organisation.** Les pages, les scripts et le CSS sont à la **racine** du projet ; seules les icônes `.svg` sont dans `assets/`. C'est ce que les chemins du code attendent (`./assets/pokeball.svg`, `href="style.css"`...). Avant, tout était rangé dans `assets/`, donc les icônes ne s'affichaient pas.
+
+**Erreurs corrigées**
+
+| Où | Problème | Correction |
+|---|---|---|
+| Rangement des fichiers | Icônes introuvables (chemins `./assets/` alors que les pages étaient dans `assets/`) | Pages, scripts et CSS déplacés à la racine |
+| `search.js` | `"search-close-icon"` sans `#` : erreur dans la console au clic sur la croix | `"#search-close-icon"` |
+| `search.js` | Le menu de tri s'ouvrait aussi en cliquant dans le champ de recherche ou sur la croix (le clic était écouté sur toute la zone de recherche) | Le clic n'est écouté que sur le bouton de tri (`.sort-wrapper`) |
+| `detail.html` | Classe `lest-arrow` : la position de la flèche gauche n'était pas appliquée | `left-arrow` |
+| `style.css` / pages HTML | Police Poppins demandée mais jamais chargée | Ajout du lien Google Fonts dans `index.html` et `detail.html` |
+| `index.html` | Titre d'onglet « Document » | « Pokédex » |
+| `index.html` | Classes `body2-fronts` et `body3-fronts` (faute de frappe) : le texte du menu de tri n'avait pas sa taille | `body2-fonts`, `body3-fonts` |
+| `detail.html` | Classe `body3-front` (même faute) sur les badges de départ | `body3-fonts` |
+| `pokemon-detail.js` | Classe des badges de type basée sur le nom du Pokémon | Nom du type (`type.name`) |
+| `pokemon.js` | Nom écrit avec un `#` devant (`#bulbasaur`) | Nom seul (le numéro garde son `#`) |
+
+**Reste tel quel (à décider)**
+
+1. La page de détail est en anglais (About, Weight, Height, Move, Base Stats) et la description vient en anglais ; l'accueil est en français.
+2. Dans `style.css`, la règle `.pokemon-detail.move p` (majuscule au nom des capacités) ne s'applique pas : le HTML utilise la classe `pokemon-detail-move`. Le script s'appuie sur ce nom, donc rien n'a été changé pour ne pas risquer de casser l'affichage.

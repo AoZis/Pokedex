@@ -1,5 +1,19 @@
+// =====================================================================
+// pokemon-detail.js : script de la PAGE DE DÉTAIL (detail.html)
+// =====================================================================
+// Ce que fait ce fichier, dans l'ordre :
+//   1. lit le numéro du Pokémon dans l'adresse (detail.html?id=25) ;
+//   2. demande à PokéAPI ses informations et son texte de description ;
+//   3. remplit la page : nom, numéro, image, types, poids, taille, capacités, statistiques ;
+//   4. colore la page selon le type principal (feu = orange, eau = bleu...) ;
+//   5. fait fonctionner les flèches gauche / droite (Pokémon précédent / suivant).
+// =====================================================================
+//
+// Numéro du Pokémon actuellement affiché (sert aussi à ignorer une réponse trop tardive).
 let currentPokemonId = null;
 
+// DÉMARRAGE : quand la page est prête, on lit « ?id=... » dans l'adresse.
+// Si le numéro n'est pas entre 1 et 151, retour à l'accueil.
 document.addEventListener("DOMContentLoaded", () => {
     const MAX_POKEMON = 151;
     const pokemonID = new URLSearchParams(window.location.search).get("id");
@@ -13,8 +27,12 @@ document.addEventListener("DOMContentLoaded", () => {
     loadPokemon(id);
 });
 
+// CHARGEMENT d'un Pokémon : appelle l'API puis remplit la page.
+// Renvoie true si tout s'est bien passé, false en cas d'erreur.
 async function loadPokemon(id) {
     try {
+        // Deux appels lancés en même temps : /pokemon/<id> (types, poids, statistiques...)
+        // et /pokemon-species/<id> (textes de description).
         const [pokemon, pokemonSpecies] = await Promise.all([
             fetch(`https://pokeapi.co/api/v2/pokemon/${id}/`).then((res) => res.json()),
             fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}/`).then((res) => res.json()), 
@@ -24,6 +42,8 @@ async function loadPokemon(id) {
         
         abilitiesWrapper.innerHTML = "";
 
+        // On n'affiche que si c'est toujours le Pokémon demandé (évite un mélange si on clique vite sur les flèches).
+        // Ensuite : remplissage de la page, texte de description, puis flèches.
         if (currentPokemonId === id) {
             displayPokemonDetails(pokemon);
                 const flavorText = getEnglishFlavorText(pokemonSpecies);
@@ -35,6 +55,8 @@ async function loadPokemon(id) {
             leftArrow.removeEventListener("click", navigatePokemon);
             rightArrow.removeEventListener("click", navigatePokemon);
 
+            // Flèches : la gauche mène au numéro précédent (sauf pour le n° 1),
+            // la droite au suivant (sauf pour le n° 151).
             if (id !== 1) {
                 leftArrow.addEventListener("click", () => {
                     navigatePokemon(id - 1);
@@ -45,6 +67,7 @@ async function loadPokemon(id) {
                     navigatePokemon(id + 1);
                 });
             }
+            // Met à jour l'adresse dans le navigateur sans recharger la page.
             window.history.pushState({}, "", `./detail.html?id=${id}`);
         }
         return true
@@ -55,11 +78,14 @@ async function loadPokemon(id) {
     }
 }
 
+// Appelée par les flèches : change de Pokémon et recharge la page de détail.
 async function navigatePokemon(id) {
     currentPokemonId = id;
     await loadPokemon(id);
 }
 
+// COULEURS DES TYPES : à chaque type de Pokémon correspond une couleur (fond de la page, badges, barres).
+// Pour changer une couleur, modifier le code hexadécimal ici.
 const typeColors = {
     normal: "#A8A780",
     fire: "#F08030",
@@ -81,12 +107,15 @@ const typeColors = {
     fairy: "#EE99AC",
 };
 
+// Outil : applique une même propriété CSS (ex. backgroundColor) à une liste d'éléments.
 function setElementStyles(elements, cssProperty, value) {
     elements.forEach((element) => {
         element.style[cssProperty] = value;
     });
 }
 
+// Outil : convertit une couleur "#A8A780" en "168, 167, 128" (rouge, vert, bleu),
+// pour pouvoir ensuite la rendre transparente avec rgba(...).
 function rgbaFromHex(hexColor) {
     return [
         parseInt(hexColor.slice(1, 3), 16),
@@ -95,6 +124,8 @@ function rgbaFromHex(hexColor) {
     ].join(", ");
 }
 
+// Colore toute la page avec la couleur du TYPE PRINCIPAL (le premier type de la liste) :
+// fond, badges de type, noms des statistiques et barres de progression.
 function setTypeBackgroundColor(pokemon) {
     const mainType = pokemon.types[0].type.name;
     const color = typeColors[mainType];
@@ -113,6 +144,8 @@ function setTypeBackgroundColor(pokemon) {
     setElementStyles(document.querySelectorAll(".stats-wrap .progress-bar"), "color", color);
 
     const rgbaColor = rgbaFromHex(color);
+    // Les barres <progress> ne se colorent pas directement : on ajoute une balise <style>
+    // avec des règles pour ::-webkit-progress-bar (fond) et ::-webkit-progress-value (partie remplie).
     const styleTag = document.createElement("style");
     styleTag.innerHTML = `
         .stats-wrap .progress-bar::-webkit-progress-bar {
@@ -125,10 +158,13 @@ function setTypeBackgroundColor(pokemon) {
     document.head.appendChild(styleTag);
 }
 
+// Outil : "bulbasaur" → "Bulbasaur".
 function capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
+// Outil : crée une balise (ex. "p"), lui donne des propriétés (className, textContent...)
+// et l'ajoute dans un parent. Renvoie la balise créée.
 function createAndAppendElement(parent, tag, options = {})
 {
     const element = document.createElement(tag);
@@ -139,6 +175,8 @@ function createAndAppendElement(parent, tag, options = {})
     return element;
 }
 
+// REMPLISSAGE DE LA PAGE à partir des données de l'API (nom, numéro, image, types, poids,
+// taille, capacités, statistiques) ; à la fin, colore la page.
 function displayPokemonDetails(pokemon) {
     const { name, id, types, weight, height, abilities, stats } = pokemon;
     const capitalizePokemonName = capitalizeFirstLetter(name);
@@ -155,22 +193,27 @@ function displayPokemonDetails(pokemon) {
     imageElement.src = `https://raw.githubusercontent.com/Pokeapi/sprites/master/sprites/pokemon/${id}.png`;
     imageElement.alt = name;
 
+    // Badges de types (ex. grass, poison) : un <p> par type, avec le nom du type comme classe.
     const typeWrapper = document.querySelector(".power-wrapper");
     typeWrapper.innerHTML = "";
     types.forEach(({ type}) => {
-        createAndAppendElement(typeWrapper, "p", {className: `body3-fonts type ${name}`, textContent: type.name,});
+        createAndAppendElement(typeWrapper, "p", {className: `body3-fonts type ${type.name}`, textContent: type.name,});
     });
 
+    // L'API donne le poids en hectogrammes et la taille en décimètres : on divise par 10 pour obtenir kg et m.
     document.querySelector(".pokemon-detail-wrap .pokemon-detail p.body3-fonts.weight").textContent = `${weight / 10}kg`;
     document.querySelector(".pokemon-detail-wrap .pokemon-detail p.body3-fonts.height").textContent = `${height / 10}m`;
 
+    // Capacités du Pokémon (colonne « Move ») : un <p> par capacité.
     const abilitiesWrapper = document.querySelector(".pokemon-detail-wrap .pokemon-detail-move");
     abilities.forEach(({ ability}) => {
         createAndAppendElement(abilitiesWrapper, "p", {className: "body3-fonts", textContent: ability.name,});
     });
 
+    // Statistiques de base : une ligne par statistique (nom abrégé, valeur sur 3 chiffres, barre de progression).
     const statsWrapper = document.querySelector(".stats-wrapper");
     statsWrapper.innerHTML = "";
+    // Noms abrégés affichés pour chaque statistique de l'API.
     const statNameMapping = {
         hp: "HP",
         attack: "ATK",
@@ -180,6 +223,7 @@ function displayPokemonDetails(pokemon) {
         speed: "SPD",
     };
 
+    // La barre est graduée de 0 à 251 (valeur maximale possible d'une statistique de base).
     stats.forEach(({stat, base_stat}) => {
         const statDiv = document.createElement("div");
         statDiv.className = "stats-wrap";
@@ -193,6 +237,8 @@ function displayPokemonDetails(pokemon) {
     setTypeBackgroundColor(pokemon);
 }
 
+// Cherche dans les textes de l'API la première description EN ANGLAIS et enlève les
+// sauts de page (\f). Renvoie une chaîne vide si aucune n'existe.
 function getEnglishFlavorText(pokemonSpecies) {
         for (let entry of pokemonSpecies.flavor_text_entries){
             if (entry.language.name === "en") {

@@ -1,46 +1,66 @@
 <!DOCTYPE html>
+<!-- detail.html : PAGE DE DÉTAIL d'un Pokémon (adresse du type detail.html?id=25)
+     Associés : style.css (apparence) · pokemon-detail.js (remplit toute la page à partir de l'API)
+     Les blocs ci-dessous sont presque vides : le script y met le nom, l'image, les types, etc. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Police Poppins (Google Fonts), utilisée par style.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Titre de l'onglet : remplacé par le nom du Pokémon par pokemon-detail.js. -->
     <title>Pokemon Detail</title>
     <link rel="stylesheet" href="style.css" />
     <script src="./pokemon-detail.js" defer></script>
 </head>
 <body>
+    <!-- CONTENU : le fond prend la couleur du type du Pokémon (couleur appliquée par le script). -->
     <main class="detail-main main">
+        <!-- EN-TÊTE : bouton retour, nom du Pokémon, numéro (ex. #025). -->
         <header class="header">
             <div class="header-wrapper">
                 <div class="header-wrap">
+                    <!-- Flèche de retour vers la page d'accueil. -->
                     <a href ="./index.html" class="back-btn-wrap">
                         <img src="./assets/back-to-home.svg" alt ="back to home" class="back-btn" id="back-btn"/>
                     </a>
                     <div class="name-wrap">
+                        <!-- Nom du Pokémon (rempli par le script). -->
                         <h1 class="name"> </h1>
                     </div>
                 </div>
+                <!-- Numéro du Pokémon (rempli par le script). -->
                 <div class="pokemon-id-wrap">
                     <p class="body2-fonts"></p>
                 </div>
             </div>
         </header>
+        <!-- IMAGE PRINCIPALE avec les flèches précédent / suivant de chaque côté. -->
         <div class="featured-img">
-            <a href="#" class="arrow lest-arrow" id="leftArrow">
+            <!-- Flèche gauche (Pokémon précédent). -->
+            <a href="#" class="arrow left-arrow" id="leftArrow">
                 <img src="./assets/chevron_left.svg" alt="back"/>
             </a>
+            <!-- Image du Pokémon (source donnée par le script). -->
             <div class="detail-img-wrapper">
                 <img src="" alt=""/>
             </div>
+            <!-- Flèche droite (Pokémon suivant). -->
             <a href="#" class="arrow right-arrow" id="rightArrow">
                 <img src="./assets/chevron_right.svg" alt="forward"/>
             </a>
         </div>
+        <!-- CARTE BLANCHE : types, poids, taille, capacités, description et statistiques. -->
         <div class="detail-card-detail-wrapper">
+            <!-- Badges de types (le script les recrée avec les vrais types). -->
             <div class="power-wrapper">
-                <p class="body3-front type grass"></p>
-                <p class="body3-front type poison"></p>
+                <p class="body3-fonts type grass"></p>
+                <p class="body3-fonts type poison"></p>
             </div>
             <p class="body2-fonts about-text">About</p>
+            <!-- Trois colonnes : Weight (poids), Height (taille), Move (capacités), puis la description et les statistiques. -->
             <div class="pokemon-detail-wrapper">
                 <div class="pokemon-detail-wrap">
                     <div class="pokemon-detail">
@@ -57,17 +77,22 @@
                     <p class="caption-fonts">Height</p>
                 </div>
                 <div class="pokemon-detail-wrap">
+                    <!-- Liste des capacités (remplie par le script). -->
                     <div class="pokemon-detail-move">
                     </div>
                     <p class="caption-fonts">Move</p>
                 </div>
+                <!-- Texte de description du Pokémon (en anglais, fourni par l'API). -->
                 <p class="body3-fonts pokemon-description"></p>
+                <!-- Titre de la partie statistiques. -->
                 <p class="body2-fonts about-text">Base Stats</p>
+                <!-- Statistiques de base : une ligne (nom, valeur, barre) ajoutée par le script pour chacune. -->
                 <div class="stats-wrapper">
                     <div class="stats-wrap"></div>
                 </div>
             </div>
         </div>
+        <!-- Dessin décoratif en filigrane, en haut à droite (voir .detail-bg dans style.css). -->
         <img src="./assets/pokedex.svg" alt="pokedex" class="detail-bg"/>
     </main>
 </body>

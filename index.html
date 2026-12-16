@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- index.html : PAGE D'ACCUEIL du Pokédex (liste des 151 Pokémon avec recherche et tri)
+     Associés : style.css (apparence) · pokemon.js (liste + recherche) · search.js (croix et menu de tri)
+     Page suivante : detail.html?id=<numéro> (ouverte au clic sur une carte)
+     Les cartes ne sont pas écrites ici : pokemon.js les crée dans <div class="list-wrapper">. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titre de l'onglet du navigateur. -->
+    <title>Pokédex</title>
+    <!-- Police Poppins (Google Fonts), utilisée par style.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Feuille de style de TOUTES les pages (accueil et détail). -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Scripts chargés après la page (defer) : pokemon.js affiche et filtre la liste, search.js gère la croix et le menu. -->
+    <script src="./pokemon.js" defer></script>
+    <script src="./search.js" defer></script>
+</head>
+<body>
+    <!-- CONTENU : fond rouge, avec en haut l'en-tête (logo + recherche) et en dessous la liste blanche. -->
+    <main class="main">
+        <!-- EN-TÊTE : logo « Pokedex » à gauche, barre de recherche et bouton de tri. -->
+        <header class="header home">
+            <div class="container">
+                <!-- Logo : image de Poké Ball + titre. -->
+                <div class="logo-wrapper">
+                    <img src="./assets/pokeball.svg" alt="pokeball">
+                    <h1>Pokedex</h1>
+                </div>
+                <!-- Zone de recherche : champ de saisie (avec loupe et croix) + bouton de tri. -->
+                <div class="search-wrapper">
+                    <!-- Champ de saisie. La croix reste cachée tant qu'on n'a rien tapé (voir search.js). -->
+                    <div class="search-wrap">
+                        <img src="./assets/search.svg" alt="search icon" class="search-icon">
+                        <input type="text" class="search-input body3-fonts" placeholder="Chercher" id="search-input">
+                        <img src="./assets/cross.svg" alt="cross icon" class="search-close-icon" id="search-close-icon">
+                    </div>
+                    <!-- TRI : le bouton ouvre un petit menu avec deux choix (Numéro / Nom). Le choix coché détermine le type de recherche dans pokemon.js. -->
+                    <div class="sort-wrapper">
+                        <div class="sort-wrap">
+                            <img src="./assets/sorting.svg" alt="sorting" class="sort-icon" id="sort-icon">
+                        </div>
+                        <div class="filter-wrapper">
+                            <p class="body2-fonts">Trier par :</p>
+                            <div class="filter-wrap">
+                                <div>
+                                    <input type="radio" id="number" name="filters" value="number" checked>
+                                    <label for="number" class="body3-fonts">Numéro</label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="name" name="filters" value="name">
+                                    <label for="name" class="body3-fonts">Nom</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- LISTE : zone blanche défilante qui contient les cartes des Pokémon. -->
+        <section class="pokemon-list">
+            <div class="container">
+                <!-- Vide au départ : pokemon.js y ajoute une carte par Pokémon. -->
+                <div class="list-wrapper"></div>
+            </div>
+            <!-- Message caché, affiché par pokemon.js quand la recherche ne donne aucun résultat. -->
+            <div id="not-found-message">Pokémon non trouvé</div>
+        </section>
+    </main>
+</body>
+</html>
