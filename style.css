@@ -407,6 +407,7 @@ body {
   background-color: #74cb48;
 }
 
+/* Noms des capacités (bloc .pokemon-detail-move de detail.html) : majuscule au début, retour à la ligne si le nom est trop long */
 .pokemon-detail-move p {
   text-transform: capitalize;
   word-break: break-all;
@@ -471,6 +472,7 @@ body {
   min-height: 76px;
 }
 
+/* Bloc des capacités : éléments empilés et centrés, espacement latéral réduit */
 .pokemon-detail-move {
   flex-direction: column;
   gap: 0;

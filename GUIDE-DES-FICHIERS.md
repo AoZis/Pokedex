@@ -22,6 +22,22 @@ index.html  ──charge──►  style.css, pokemon.js, search.js
 - Le **numéro du Pokémon voyage dans l'adresse** : `detail.html?id=25`. La page de détail le lit pour savoir quoi afficher.
 - Les pages HTML sont presque vides : **ce sont les scripts qui fabriquent le contenu**.
 
+### Organisation du dossier
+
+```
+Pokedex/
+├── index.html              page d'accueil
+├── detail.html             page de détail
+├── style.css               apparence des deux pages
+├── pokemon.js              accueil : liste et recherche
+├── search.js               accueil : croix et menu de tri
+├── pokemon-detail.js       détail : contenu de la page
+├── GUIDE-DES-FICHIERS.md   ce document
+├── README.md               présentation du projet
+├── assets/                 les 10 icônes .svg (uniquement)
+└── .vscode/launch.json     réglage de VS Code
+```
+
 ## 3. Les fichiers un par un
 
 ### À la racine du projet
@@ -80,6 +96,7 @@ Les **images des Pokémon** ne sont pas dans le dossier : elles sont chargées d
 | Changer le titre de l'onglet | `<title>` de chaque page HTML |
 | Ajouter un choix de tri | `index.html` (bouton radio dans `.filter-wrap`) puis `handleSearch()` dans `pokemon.js` |
 | Changer les noms abrégés des statistiques | `pokemon-detail.js`, `statNameMapping` |
+| Changer l'aspect des colonnes Poids / Taille / Capacités | `style.css`, `.pokemon-detail-wrapper` (disposition) et `.pokemon-detail-move` (capacités) |
 | Afficher la description en français | `pokemon-detail.js`, `getEnglishFlavorText` (remplacer `"en"` par `"fr"`) |
 
 ## 5. Lancer le site
@@ -113,3 +130,27 @@ Il faut une connexion Internet : la liste, les descriptions et les images vienne
 **Reste tel quel (à décider)**
 
 1. La page de détail est en anglais (About, Weight, Height, Move, Base Stats) et la description vient en anglais ; l'accueil est en français.
+
+## 7. Les commentaires dans le code
+
+Chaque fichier de code commence par un **plan** (à quoi il sert, ce qu'il utilise, où modifier quoi), puis chaque bloc ou fonction importante est précédé d'une explication.
+
+| Type de fichier | Forme d'un commentaire |
+|---|---|
+| `.js` | lignes qui commencent par `//` |
+| `.css` | texte entre `/*` et `*/` (le plan en haut de `style.css` donne des mots à chercher avec Ctrl+F) |
+| `.html` | texte entre `<!--` et `-->` |
+
+Les commentaires « NOTE » qui signalaient une erreur ont été retirés après correction. Il reste une seule NOTE, dans `pokemon.js` : la fonction `fetchPokemonDataBeforeRedirect` ne garde pas les données reçues. Les commentaires sur la recherche (`search.js`) et sur les capacités (`style.css`) ont été mis à jour avec les corrections.
+
+## 8. Historique des modifications
+
+Le dépôt GitHub (AoZis/Pokedex) et ce dossier ont le même contenu.
+
+| Date | Version (commit) | Contenu |
+|---|---|---|
+| avant le 16 déc. 2026 | `7040262` | Version d'origine, sans commentaires, tous les fichiers dans `assets/` |
+| 16 déc. 2026 | `196d043` | Corrections (icônes, croix, menu de tri, flèche gauche, police, titre, fautes de classes), commentaires dans le code, ajout de ce guide, fichiers remontés à la racine |
+| 16 déc. 2026 | `636e264` | Règles CSS des capacités appliquées (`.pokemon-detail-move`) et colonnes Poids / Taille / Capacités réactivées |
+
+Si une modification ne convient pas, on peut revenir à la version précédente : demande-le et indique le commit voulu.
