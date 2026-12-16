@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- index.html : PAGE D'ACCUEIL du Pokédex (liste des 151 Pokémon avec recherche et tri)
      Associés : style.css (apparence) · pokemon.js (liste + recherche) · search.js (croix, menu de tri, ouverture de la roue des types)
+                · team.js (équipe + comptes, données) · team-ui.js (panneau « Mon équipe », affichage)
      Page suivante : detail.html?id=<numéro> (ouverte au clic sur une carte)
      Les cartes ne sont pas écrites ici : pokemon.js les crée dans <div class="list-wrapper">. -->
 <html lang="en">
@@ -15,9 +16,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Feuille de style de TOUTES les pages (accueil et détail). -->
     <link rel="stylesheet" href="style.css" />
-    <!-- Scripts chargés après la page (defer) : pokemon.js affiche et filtre la liste, search.js gère la croix et le menu. -->
+    <!-- Scripts chargés après la page (defer, dans cet ordre) : team.js garde l'équipe et les comptes (utilisé par team-ui.js),
+         pokemon.js affiche et filtre la liste, search.js gère la croix, le menu et la roue, team-ui.js dessine le panneau « Mon équipe ». -->
+    <script src="./team.js" defer></script>
     <script src="./pokemon.js" defer></script>
     <script src="./search.js" defer></script>
+    <script src="./team-ui.js" defer></script>
 </head>
 <body>
     <!-- CONTENU : fond rouge, avec en haut l'en-tête (logo + recherche) et en dessous la liste blanche. -->
@@ -25,10 +29,17 @@
         <!-- EN-TÊTE : logo « Pokedex » à gauche, barre de recherche et bouton de tri. -->
         <header class="header home">
             <div class="container">
-                <!-- Logo : image de Poké Ball + titre. -->
-                <div class="logo-wrapper">
-                    <img src="./assets/pokeball.svg" alt="pokeball">
-                    <h1>Pokedex</h1>
+                <!-- Ligne du haut : logo à gauche, bouton « Mon équipe » à droite. -->
+                <div class="top-row">
+                    <!-- Logo : image de Poké Ball + titre. -->
+                    <div class="logo-wrapper">
+                        <img src="./assets/pokeball.svg" alt="pokeball">
+                        <h1>Pokedex</h1>
+                    </div>
+                    <!-- ÉQUIPE : ouvre le panneau « Mon équipe » (plus bas, #team-overlay). Le compteur (ex. 2/6) est mis à jour par team-ui.js. -->
+                    <button type="button" class="team-open-btn" id="team-open-btn" aria-haspopup="dialog">
+                        Mon équipe <span id="team-count">0/6</span>
+                    </button>
                 </div>
                 <!-- Zone de recherche : champ de saisie (avec loupe et croix) + bouton de type + bouton de tri. -->
                 <div class="search-wrapper">
@@ -84,5 +95,40 @@
             <div id="not-found-message">Pokémon non trouvé</div>
         </section>
     </main>
+    <!-- PANNEAU « MON ÉQUIPE » : fond sombre plein écran + fenêtre. Caché tant que team-ui.js n'ajoute pas la classe .team-overlay-open.
+         Les 6 emplacements (#team-slots) sont créés par team-ui.js. Pour ajouter un Pokémon : bouton sur sa page de détail. -->
+    <div class="team-overlay" id="team-overlay">
+        <div class="team-panel" role="dialog" aria-modal="true" aria-labelledby="team-title">
+            <button type="button" class="team-close" id="team-close" aria-label="Fermer">×</button>
+            <h2 id="team-title">Mon équipe</h2>
+            <!-- Qui est connecté (texte mis à jour par team-ui.js). -->
+            <p class="body2-fonts team-owner" id="team-owner"></p>
+            <div class="team-slots" id="team-slots"></div>
+            <p class="caption-fonts team-hint">Pour ajouter un Pokémon : ouvre sa fiche et clique sur « Ajouter à mon équipe » (6 maximum, tous différents).</p>
+            <!-- COMPTE : permet de retrouver son équipe. Les comptes sont gardés dans ce navigateur (voir team.js). -->
+            <section class="team-account">
+                <!-- Visible quand personne n'est connecté : deux onglets (Connexion / Créer un compte) et un formulaire. -->
+                <div id="auth-out">
+                    <div class="auth-tabs">
+                        <button type="button" class="auth-tab auth-tab-active" id="tab-login">Connexion</button>
+                        <button type="button" class="auth-tab" id="tab-register">Créer un compte</button>
+                    </div>
+                    <form id="auth-form" novalidate>
+                        <label class="body2-fonts" for="auth-user">Identifiant</label>
+                        <input type="text" id="auth-user" class="auth-input" autocomplete="username" maxlength="20" placeholder="3 à 20 caractères">
+                        <label class="body2-fonts" for="auth-pass">Mot de passe</label>
+                        <input type="password" id="auth-pass" class="auth-input" autocomplete="current-password" maxlength="100" placeholder="6 caractères minimum">
+                        <!-- Message d'erreur (vide au départ). -->
+                        <p class="body3-fonts auth-error" id="auth-error" role="alert"></p>
+                        <button type="submit" class="auth-submit" id="auth-submit">Se connecter</button>
+                    </form>
+                </div>
+                <!-- Visible quand quelqu'un est connecté. -->
+                <div id="auth-in">
+                    <button type="button" class="auth-submit" id="logout-btn">Se déconnecter</button>
+                </div>
+            </section>
+        </div>
+    </div>
 </body>
 </html>

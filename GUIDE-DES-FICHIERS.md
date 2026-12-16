@@ -9,11 +9,11 @@ Un site web (HTML + CSS + JavaScript, sans serveur à toi) qui affiche les **151
 ## 2. Comment ça marche
 
 ```
-index.html  ──charge──►  style.css, pokemon.js, search.js
+index.html  ──charge──►  style.css, team.js, pokemon.js, search.js, team-ui.js
     │                         │
     │                         └─ pokemon.js demande la liste à PokéAPI et crée une carte par Pokémon
     │
-    └─ clic sur une carte ─►  detail.html?id=25  ──charge──►  style.css, pokemon-detail.js
+    └─ clic sur une carte ─►  detail.html?id=25  ──charge──►  style.css, team.js, pokemon-detail.js
                                                                   │
                                                                   └─ demande le Pokémon n° 25 à PokéAPI
                                                                      et remplit la page (nom, image, types, statistiques...)
@@ -31,7 +31,9 @@ Pokedex/
 ├── style.css               apparence des deux pages
 ├── pokemon.js              accueil : liste, recherche et filtre par type
 ├── search.js               accueil : croix, menu de tri et ouverture de la roue des types
-├── pokemon-detail.js       détail : contenu de la page
+├── team.js                 équipe et comptes : données (accueil et détail)
+├── team-ui.js              accueil : panneau « Mon équipe » et formulaire de compte
+├── pokemon-detail.js       détail : contenu de la page et bouton « Ajouter à mon équipe »
 ├── GUIDE-DES-FICHIERS.md   ce document
 ├── README.md               présentation du projet
 ├── assets/                 les 11 icônes .svg (uniquement)
@@ -52,8 +54,8 @@ Pokedex/
 
 | Fichier | Rôle | Script associé |
 |---|---|---|
-| `index.html` | **Page d'accueil** : logo, barre de recherche, bouton de type (roue des 18 types), bouton de tri (Numéro / Nom), zone vide où les cartes sont ajoutées, message « Pokémon non trouvé ». | `pokemon.js`, `search.js` |
-| `detail.html` | **Page de détail** : bouton retour, nom et numéro, image avec flèches précédent / suivant, types, poids, taille, capacités, description, statistiques. | `pokemon-detail.js` |
+| `index.html` | **Page d'accueil** : logo, barre de recherche, bouton « Mon équipe », bouton de type (roue des 18 types), bouton de tri (Numéro / Nom), zone vide où les cartes sont ajoutées, message « Pokémon non trouvé », panneau « Mon équipe » (emplacements + compte, caché au départ). | `team.js`, `pokemon.js`, `search.js`, `team-ui.js` |
+| `detail.html` | **Page de détail** : bouton retour, nom et numéro, image avec flèches précédent / suivant, types, **bouton « Ajouter à mon équipe »**, poids, taille, capacités, description, statistiques. | `team.js`, `pokemon-detail.js` |
 
 ### Les scripts (racine du projet)
 
@@ -61,7 +63,9 @@ Pokedex/
 |---|---|
 | `pokemon.js` | **Accueil : liste et recherche.** Demande la liste des 151 Pokémon, crée une carte par Pokémon, filtre selon ce qu'on tape (par début du numéro ou du nom, selon le choix du tri), affiche « Pokémon non trouvé » si besoin, ouvre la page de détail au clic. **Filtre par type :** contient la liste `TYPES` (les 18 types avec nom français et couleur), crée les boutons de la roue et, au clic sur un type, demande à l'API la liste des Pokémon de ce type (`/type/<nom>`, une seule fois par type) puis réaffiche la liste. |
 | `search.js` | **Accueil : petits effets de l'interface.** Affiche la croix « × » quand le champ n'est pas vide, ouvre et ferme le menu « Trier par », ouvre et ferme la roue des types (bouton, clic sur le fond sombre, touche Échap). Il ne filtre rien lui-même. |
-| `pokemon-detail.js` | **Détail : tout le contenu.** Lit le numéro dans l'adresse, appelle l'API, remplit la page, colore la page selon le **type principal** du Pokémon (tableau `typeColors`), gère les flèches précédent / suivant. |
+| `pokemon-detail.js` | **Détail : tout le contenu.** Lit le numéro dans l'adresse, appelle l'API, remplit la page, colore la page selon le **type principal** du Pokémon (tableau `typeColors`), gère les flèches précédent / suivant, gère le bouton « Ajouter à mon équipe » (fonction `setupTeamButton`). |
+| `team.js` | **Équipe et comptes (les données).** Objet `Team` utilisé par les autres fichiers : `Team.get()`, `Team.add(id, nom)`, `Team.remove(id)`, `Team.has(id)`, `Team.register(...)`, `Team.login(...)`, `Team.logout()`. Garde l'équipe (6 maximum, sans doublon) et les comptes dans le navigateur (`localStorage`). Le mot de passe n'est jamais enregistré tel quel : seulement son empreinte (PBKDF2 + sel). Ne dessine rien. |
+| `team-ui.js` | **Accueil : panneau « Mon équipe ».** Ouvre / ferme le panneau, dessine les 6 emplacements (clic = ouvre la fiche, croix = retire), gère le formulaire « Connexion / Créer un compte » et « Se déconnecter ». |
 
 ### L'apparence (racine du projet)
 
@@ -97,6 +101,10 @@ Les **images des Pokémon** ne sont pas dans le dossier : elles sont chargées d
 | Changer le titre de l'onglet | `<title>` de chaque page HTML |
 | Changer la couleur ou le nom français d'un type dans la roue | `pokemon.js`, liste `TYPES` (et `typeColors` dans `pokemon-detail.js` pour la page de détail) |
 | Changer la taille de la roue ou des boutons de type | `style.css`, `.type-wheel` (`--r` = rayon, `--btn` = taille d'un bouton) |
+| Changer le nombre maximum de Pokémon dans l'équipe | `team.js`, `const MAX = 6` (et la grille de 3 colonnes de `.team-slots` dans `style.css`) |
+| Changer les règles de l'identifiant ou du mot de passe | `team.js`, fonction `validate()` (et les textes d'aide dans les `placeholder` de `index.html`) |
+| Changer l'apparence du panneau « Mon équipe » | `style.css`, section « ÉQUIPE ET COMPTE » (`.team-panel`, `.team-slot`, `.auth-*`) |
+| Changer l'apparence du bouton « Ajouter à mon équipe » | `style.css`, section « ÉQUIPE (détail) » (`.team-add-btn`), en bas du fichier |
 | Ajouter un choix de tri | `index.html` (bouton radio dans `.filter-wrap`) puis `handleSearch()` dans `pokemon.js` |
 | Changer les noms abrégés des statistiques | `pokemon-detail.js`, `statNameMapping` |
 | Changer l'aspect des colonnes Poids / Taille / Capacités | `style.css`, `.pokemon-detail-wrapper` (disposition) et `.pokemon-detail-move` (capacités) |
@@ -108,6 +116,8 @@ Les **images des Pokémon** ne sont pas dans le dossier : elles sont chargées d
 2. Ouvrir http://localhost:8080 (le même port que dans `.vscode/launch.json`).
 
 Il faut une connexion Internet : la liste, les descriptions et les images viennent de PokéAPI.
+
+**Comptes :** la création de compte et la connexion ont besoin du chiffrement du navigateur, disponible seulement en `https` ou sur `localhost`. Avec `python3 -m http.server` (adresse `localhost`) ça marche ; en ouvrant simplement le fichier `index.html` par double-clic, la création de compte peut être refusée (l'équipe sans compte marche quand même).
 
 ## 6. Organisation et corrections (16 décembre 2026)
 
@@ -156,5 +166,25 @@ Le dépôt GitHub (AoZis/Pokedex) et ce dossier ont le même contenu.
 | 16 déc. 2026 | `196d043` | Corrections (icônes, croix, menu de tri, flèche gauche, police, titre, fautes de classes), commentaires dans le code, ajout de ce guide, fichiers remontés à la racine |
 | 16 déc. 2026 | `636e264` | Règles CSS des capacités appliquées (`.pokemon-detail-move`) et colonnes Poids / Taille / Capacités réactivées |
 | 16 déc. 2026 | `e87f8b4` | **Filtre par type** : bouton + roue des 18 types à côté du tri, seuls les Pokémon du type choisi s'affichent (y compris ceux qui ont ce type en 2e type) ; nouvelle icône `assets/types.svg` |
+| 16 déc. 2026 | (voir GitHub) | **Équipe et comptes** : bouton « Ajouter à mon équipe » sur la page de détail, panneau « Mon équipe » (6 maximum) sur l'accueil, équipe gardée dans le navigateur, comptes identifiant + mot de passe ; nouveaux fichiers `team.js` et `team-ui.js` |
 
 Si une modification ne convient pas, on peut revenir à la version précédente : demande-le et indique le commit voulu.
+
+## 9. L'équipe et les comptes : comment ça marche, et leurs limites
+
+**Équipe.** Sur la page de détail d'un Pokémon, le bouton « Ajouter à mon équipe » l'ajoute (6 maximum, jamais deux fois le même) ; le même bouton devient « Retirer de mon équipe ». Sur l'accueil, le bouton « Mon équipe » ouvre le panneau avec les 6 emplacements ; la croix d'un emplacement retire le Pokémon, un clic sur l'emplacement ouvre sa fiche.
+
+**Où sont les données ?** Dans le `localStorage` du navigateur, sous trois clés : `pokedex.users` (les comptes, chacun avec son identifiant, l'empreinte de son mot de passe, son sel et son équipe), `pokedex.session` (le compte connecté) et `pokedex.guestTeam` (l'équipe de quelqu'un qui n'est pas connecté). Pour les voir : outils de développement du navigateur → onglet « Application » → « Stockage local ».
+
+**Compte.**
+- Identifiant : 3 à 20 caractères (lettres, chiffres, `_`, `-`), sans tenir compte des majuscules. Mot de passe : 6 caractères minimum.
+- À la **création** d'un compte, l'équipe qu'on avait sans être connecté est déplacée dans le compte.
+- À la **connexion**, si le compte a une équipe vide, l'équipe qu'on avait sans être connecté est reprise ; sinon on retrouve l'équipe du compte.
+- Après une **déconnexion**, on repart d'une équipe vide (celle du compte reste enregistrée).
+- Le message d'erreur est le même si l'identifiant n'existe pas ou si le mot de passe est faux.
+
+**Limites (à connaître).**
+- Il n'y a **pas de serveur** : les comptes sont **dans le navigateur où ils ont été créés**. On ne retrouve pas son équipe sur un autre ordinateur ou un autre navigateur, ni après avoir vidé les données du navigateur.
+- Un mot de passe oublié ne peut pas être récupéré (il n'est pas enregistré).
+- Ce n'est pas une sécurité forte : quelqu'un qui utilise le même navigateur peut effacer ou modifier les données. Le chiffrement protège le mot de passe, pas l'équipe.
+- Pour de vrais comptes accessibles partout, il faudrait un serveur et une base de données (par exemple Firebase ou Supabase, ou un serveur fait avec Node.js et une base SQL).

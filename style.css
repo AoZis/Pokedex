@@ -5,6 +5,9 @@
      « VARIABLES »     couleurs, tailles de texte, ombres : à changer en un seul endroit
      « TEXTES »        titres h1..h4 et classes .body1-fonts, .body2-fonts...
      « PAGE D'ACCUEIL » fond rouge, en-tête, recherche, menu de tri, liste et cartes
+     « FILTRE PAR TYPE » bouton et roue des 18 types (accueil)
+     « ÉQUIPE ET COMPTE » bouton « Mon équipe », panneau, emplacements, formulaire de compte (accueil)
+     « ÉQUIPE (détail) » bouton « Ajouter à mon équipe » de la page de détail (en bas du fichier)
      « detail page »   page de détail : en-tête, image, carte blanche, statistiques
      « DIVERS »        message « non trouvé », flèches, ajustements de la page de détail
    =====================================================================
@@ -423,6 +426,237 @@ body {
   height: 100%;
 }
 
+/* ÉQUIPE ET COMPTE (accueil) : bouton « Mon équipe » dans l'en-tête et panneau (fenêtre) avec les 6 emplacements et le compte.
+   Le panneau est caché par défaut ; team-ui.js lui ajoute la classe .team-overlay-open pour l'afficher. */
+
+/* Ligne du haut de l'en-tête : logo à gauche, bouton « Mon équipe » à droite. */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Bouton « Mon équipe 2/6 » : pastille blanche, texte rouge (comme les autres boutons de l'en-tête). */
+.team-open-btn {
+  background-color: var(--grayscale-white);
+  color: var(--identity-primary);
+  border: none;
+  border-radius: 16px;
+  padding: 6px 14px;
+  box-shadow: var(--drop-shadow-inner);
+  font-family: "Poppins", sans-serif;
+  font-size: var(--body2-font-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Fond sombre plein écran qui contient le panneau (caché par défaut). Un clic dessus ferme le panneau. */
+.team-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  z-index: 7000;
+}
+
+.team-overlay-open {
+  display: flex;
+}
+
+/* Le panneau : carte blanche (défile si l'écran est trop petit). */
+.team-panel {
+  position: relative;
+  background-color: var(--grayscale-white);
+  border-radius: 12px;
+  box-shadow: var(--drop-shadow-hover);
+  padding: 20px;
+  width: min(92vw, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.team-panel h2 {
+  margin: 0 0 4px 0;
+  color: var(--identity-primary);
+  font-size: var(--headline-font-size);
+}
+
+/* Croix de fermeture en haut à droite. */
+.team-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--grayscale-medium);
+  cursor: pointer;
+}
+
+.team-owner {
+  margin: 0 0 12px 0;
+  color: var(--grayscale-medium);
+}
+
+/* Les 6 emplacements : grille de 3 colonnes (2 lignes). */
+.team-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* Un emplacement : carte avec l'image et le nom du Pokémon. */
+.team-slot {
+  position: relative;
+  border-radius: 8px;
+  box-shadow: var(--drop-shadow);
+  background-color: var(--grayscale-white);
+  text-align: center;
+  padding: 6px 4px 8px 4px;
+  cursor: pointer;
+}
+
+.team-slot img {
+  width: 64px;
+  height: 64px;
+}
+
+.team-slot p {
+  margin: 0;
+  text-transform: capitalize;
+  color: var(--grayscale-dark);
+}
+
+/* Emplacement libre : pointillés gris, rien à cliquer. */
+.team-slot-empty {
+  box-shadow: none;
+  border: 2px dashed var(--grayscale-light);
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  color: var(--grayscale-medium);
+}
+
+.team-slot-empty p {
+  color: var(--grayscale-medium);
+}
+
+/* Petite croix ronde pour retirer un Pokémon de l'équipe. */
+.team-slot-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--identity-primary);
+  color: var(--grayscale-white);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.team-hint {
+  margin: 12px 0;
+  color: var(--grayscale-medium);
+}
+
+/* ZONE COMPTE : séparée de l'équipe par un trait. */
+.team-account {
+  border-top: 1px solid var(--grayscale-light);
+  padding-top: 12px;
+}
+
+/* Onglets « Connexion » / « Créer un compte » : celui du mode actif est rouge. */
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.auth-tab {
+  flex: 1;
+  border: 1px solid var(--identity-primary);
+  border-radius: 16px;
+  background-color: var(--grayscale-white);
+  color: var(--identity-primary);
+  padding: 6px 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: var(--body2-font-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.auth-tab-active {
+  background-color: var(--identity-primary);
+  color: var(--grayscale-white);
+}
+
+#auth-form label {
+  display: block;
+  margin-top: 8px;
+  color: var(--grayscale-dark);
+}
+
+/* Champs identifiant / mot de passe. */
+.auth-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--grayscale-light);
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+/* Message d'erreur du formulaire (rouge ; vide = invisible). */
+.auth-error {
+  min-height: 16px;
+  margin: 8px 0 0 0;
+  color: var(--identity-primary);
+}
+
+/* Boutons « Se connecter » / « Créer le compte » / « Se déconnecter ». */
+.auth-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 16px;
+  background-color: var(--identity-primary);
+  color: var(--grayscale-white);
+  font-family: "Poppins", sans-serif;
+  font-size: var(--body1-font-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Au clavier, un contour visible sur tous les boutons de l'équipe. */
+.team-open-btn:focus-visible,
+.team-close:focus-visible,
+.team-slot-remove:focus-visible,
+.auth-tab:focus-visible,
+.auth-submit:focus-visible,
+.auth-input:focus-visible {
+  outline: 3px solid var(--identity-primary);
+  outline-offset: 2px;
+}
+
 /* =====================================================
    PAGE DE DÉTAIL (detail.html) : tout ce qui suit
    ===================================================== */
@@ -684,4 +918,48 @@ div#not-found-message {
   height: max-content;
   border-color: transparent;
   background-color: transparent;
+}
+
+/* ÉQUIPE (détail) : bouton « Ajouter à mon équipe » sous les badges de type.
+   Sa couleur de fond est celle du type (posée par pokemon-detail.js). */
+.team-add-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0 4px 0;
+}
+
+.team-add-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 8px 18px;
+  background-color: var(--identity-primary);
+  color: var(--grayscale-white);
+  font-family: "Poppins", sans-serif;
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--drop-shadow);
+  cursor: pointer;
+}
+
+/* Le Pokémon est déjà dans l'équipe : le bouton s'assombrit et prend un liseré blanc (il sert alors à le retirer). */
+.team-add-btn-in {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25));
+  box-shadow: inset 0 0 0 2px var(--grayscale-white), var(--drop-shadow);
+}
+
+.team-add-btn:focus-visible,
+.team-add-link:focus-visible {
+  outline: 3px solid var(--grayscale-dark);
+  outline-offset: 2px;
+}
+
+.team-add-msg {
+  margin: 0;
+  text-align: center;
+  color: var(--grayscale-medium);
+}
+
+.team-add-link {
+  color: var(--identity-primary);
 }

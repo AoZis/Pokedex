@@ -6,7 +6,8 @@
 //   2. demande à PokéAPI ses informations et son texte de description ;
 //   3. remplit la page : nom, numéro, image, types, poids, taille, capacités, statistiques ;
 //   4. colore la page selon le type principal (feu = orange, eau = bleu...) ;
-//   5. fait fonctionner les flèches gauche / droite (Pokémon précédent / suivant).
+//   5. fait fonctionner les flèches gauche / droite (Pokémon précédent / suivant) ;
+//   6. gère le bouton « Ajouter à mon équipe » (l'équipe elle-même est gardée par team.js).
 // =====================================================================
 //
 // Numéro du Pokémon actuellement affiché (sert aussi à ignorer une réponse trop tardive).
@@ -46,6 +47,7 @@ async function loadPokemon(id) {
         // Ensuite : remplissage de la page, texte de description, puis flèches.
         if (currentPokemonId === id) {
             displayPokemonDetails(pokemon);
+            setupTeamButton(pokemon.id, pokemon.name);
                 const flavorText = getEnglishFlavorText(pokemonSpecies);
                 document.querySelector(".body3-fonts.pokemon-description").textContent = flavorText;
 
@@ -140,6 +142,8 @@ function setTypeBackgroundColor(pokemon) {
     setElementStyles([detailMainElement], "borderColor", color);
 
     setElementStyles(document.querySelectorAll(".power-wrapper > p"), "backgroundColor", color);
+    // Le bouton « Ajouter à mon équipe » prend aussi la couleur du type.
+    setElementStyles([document.querySelector("#team-add-btn")], "backgroundColor", color);
     setElementStyles(document.querySelectorAll(".stats-wrap p.stats"), "color", color);
     setElementStyles(document.querySelectorAll(".stats-wrap .progress-bar"), "color", color);
 
@@ -248,3 +252,49 @@ function getEnglishFlavorText(pokemonSpecies) {
         };
         return "";
     };
+
+// =====================================================================
+// BOUTON « AJOUTER À MON ÉQUIPE » (utilise l'objet Team de team.js)
+// =====================================================================
+// Prépare le bouton pour le Pokémon affiché : texte (ajouter ou retirer selon qu'il est déjà dans l'équipe) et clic.
+// Appelée à chaque chargement d'un Pokémon, donc aussi quand on change avec les flèches.
+// On utilise onclick (et non addEventListener) pour que le nouveau clic REMPLACE l'ancien au lieu de s'empiler.
+// Fonction qui remet le bouton à jour (gardée ici pour pouvoir retirer l'écouteur au changement de Pokémon).
+let teamButtonRefresh = null;
+
+function setupTeamButton(id, name) {
+    const button = document.querySelector("#team-add-btn");
+    const message = document.querySelector("#team-add-msg");
+
+    // Texte et aspect du bouton + compteur « Équipe : 2/6 ».
+    function refresh(extraMessage) {
+        const inTeam = Team.has(id);
+        button.textContent = inTeam ? "Retirer de mon équipe" : "Ajouter à mon équipe";
+        button.classList.toggle("team-add-btn-in", inTeam);
+        message.textContent = extraMessage || `Équipe : ${Team.get().length}/${Team.MAX}`;
+    }
+
+    button.onclick = () => {
+        if (Team.has(id)) {
+            Team.remove(id);
+            refresh();
+            return;
+        }
+        const result = Team.add(id, name);
+        if (result.ok) {
+            refresh();
+        } else if (result.reason === "full") {
+            refresh(`Équipe complète (${Team.MAX}/${Team.MAX}) : retire un Pokémon dans « Mon équipe ».`);
+        } else {
+            refresh("Impossible d'ajouter ce Pokémon.");
+        }
+    };
+
+    // Si l'équipe change dans un autre onglet, le bouton se met à jour. Un seul écouteur est gardé :
+    // l'ancien (d'un Pokémon vu juste avant avec les flèches) est retiré avant d'ajouter le nouveau.
+    document.removeEventListener("team-changed", teamButtonRefresh);
+    teamButtonRefresh = () => refresh();
+    document.addEventListener("team-changed", teamButtonRefresh);
+
+    refresh();
+}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- detail.html : PAGE DE DÉTAIL d'un Pokémon (adresse du type detail.html?id=25)
      Associés : style.css (apparence) · pokemon-detail.js (remplit toute la page à partir de l'API)
+                · team.js (équipe gardée dans le navigateur, utilisée par le bouton « Ajouter à mon équipe »)
      Les blocs ci-dessous sont presque vides : le script y met le nom, l'image, les types, etc. -->
 <html lang="en">
 <head>
@@ -13,6 +14,8 @@
     <!-- Titre de l'onglet : remplacé par le nom du Pokémon par pokemon-detail.js. -->
     <title>Pokemon Detail</title>
     <link rel="stylesheet" href="style.css" />
+    <!-- team.js d'abord (il définit l'objet Team), puis pokemon-detail.js qui l'utilise. -->
+    <script src="./team.js" defer></script>
     <script src="./pokemon-detail.js" defer></script>
 </head>
 <body>
@@ -58,6 +61,13 @@
             <div class="power-wrapper">
                 <p class="body3-fonts type grass"></p>
                 <p class="body3-fonts type poison"></p>
+            </div>
+            <!-- ÉQUIPE : bouton « Ajouter à mon équipe » / « Retirer de mon équipe » (texte et action gérés par pokemon-detail.js),
+                 message sous le bouton, et lien vers le panneau de l'équipe sur la page d'accueil. -->
+            <div class="team-add-wrapper">
+                <button type="button" class="body2-fonts team-add-btn" id="team-add-btn">Ajouter à mon équipe</button>
+                <p class="caption-fonts team-add-msg" id="team-add-msg"></p>
+                <a href="./index.html#equipe" class="caption-fonts team-add-link">Voir mon équipe</a>
             </div>
             <p class="body2-fonts about-text">About</p>
             <!-- Trois colonnes : Weight (poids), Height (taille), Move (capacités), puis la description et les statistiques. -->
