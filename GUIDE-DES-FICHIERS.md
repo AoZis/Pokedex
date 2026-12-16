@@ -155,6 +155,6 @@ Le dépôt GitHub (AoZis/Pokedex) et ce dossier ont le même contenu.
 | avant le 16 déc. 2026 | `7040262` | Version d'origine, sans commentaires, tous les fichiers dans `assets/` |
 | 16 déc. 2026 | `196d043` | Corrections (icônes, croix, menu de tri, flèche gauche, police, titre, fautes de classes), commentaires dans le code, ajout de ce guide, fichiers remontés à la racine |
 | 16 déc. 2026 | `636e264` | Règles CSS des capacités appliquées (`.pokemon-detail-move`) et colonnes Poids / Taille / Capacités réactivées |
-| 16 déc. 2026 | (voir GitHub) | **Filtre par type** : bouton + roue des 18 types à côté du tri, seuls les Pokémon du type choisi s'affichent (y compris ceux qui ont ce type en 2e type) ; nouvelle icône `assets/types.svg` |
+| 16 déc. 2026 | `e87f8b4` | **Filtre par type** : bouton + roue des 18 types à côté du tri, seuls les Pokémon du type choisi s'affichent (y compris ceux qui ont ce type en 2e type) ; nouvelle icône `assets/types.svg` |
 
 Si une modification ne convient pas, on peut revenir à la version précédente : demande-le et indique le commit voulu.
