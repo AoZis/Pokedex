@@ -107,8 +107,9 @@ Il faut une connexion Internet : la liste, les descriptions et les images vienne
 | `detail.html` | Classe `body3-front` (même faute) sur les badges de départ | `body3-fonts` |
 | `pokemon-detail.js` | Classe des badges de type basée sur le nom du Pokémon | Nom du type (`type.name`) |
 | `pokemon.js` | Nom écrit avec un `#` devant (`#bulbasaur`) | Nom seul (le numéro garde son `#`) |
+| `style.css` | Règles `.pokemon-detail.move` jamais appliquées (le HTML utilise la classe `pokemon-detail-move`) | Sélecteurs renommés en `.pokemon-detail-move` : noms des capacités avec majuscule |
+| `style.css` | Règle `.pokemon-detail-wrapper` laissée en commentaire : Poids, Taille et Capacités s'empilaient | Règle réactivée avec `flex-wrap` ; la description et les statistiques restent sur toute la largeur, en dessous ; plus de trait après la 3e colonne |
 
 **Reste tel quel (à décider)**
 
 1. La page de détail est en anglais (About, Weight, Height, Move, Base Stats) et la description vient en anglais ; l'accueil est en français.
-2. Dans `style.css`, la règle `.pokemon-detail.move p` (majuscule au nom des capacités) ne s'applique pas : le HTML utilise la classe `pokemon-detail-move`. Le script s'appuie sur ce nom, donc rien n'a été changé pour ne pas risquer de casser l'affichage.

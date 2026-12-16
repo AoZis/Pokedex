@@ -407,7 +407,7 @@ body {
   background-color: #74cb48;
 }
 
-.pokemon-detail.move p {
+.pokemon-detail-move p {
   text-transform: capitalize;
   word-break: break-all;
 }
@@ -421,10 +421,19 @@ body {
   text-align: center;
 }
 
-/*.pokemon-detail-wrapper {
+/* Poids / Taille / Capacités côte à côte. flex-wrap permet à la description et aux
+   statistiques (aussi dans ce bloc) de passer en dessous, sur toute la largeur. */
+.pokemon-detail-wrapper {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
-}*/
+}
+
+.pokemon-detail-wrapper > .pokemon-description,
+.pokemon-detail-wrapper > .about-text,
+.pokemon-detail-wrapper > .stats-wrapper {
+  flex: 0 0 100%;
+}
 
 /* Trois colonnes Poids / Taille / Capacités, séparées par un trait vertical (:before). */
 .pokemon-detail-wrapper .pokemon-detail-wrap {
@@ -445,7 +454,8 @@ body {
   margin: auto;
 }
 
-.pokemon-detail-wrap:last-child::before {
+.pokemon-detail-wrap:last-child::before,
+.pokemon-detail-wrap:nth-child(3)::before {   /* pas de trait après la 3e colonne (Move) */
   display: none;
 }
 
@@ -461,7 +471,7 @@ body {
   min-height: 76px;
 }
 
-.pokemon-detail.move {
+.pokemon-detail-move {
   flex-direction: column;
   gap: 0;
   align-items: center;
